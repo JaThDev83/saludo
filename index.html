@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Mensaje Especial!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #0B1A3D;
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Estrellas de fondo ── */
+  .stars-bg {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+  }
+  .star-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: .2; transform: scale(1); }
+    to   { opacity: 1;  transform: scale(1.4); }
+  }
+
+  /* ── Partículas flotantes ── */
+  .particle {
+    position: fixed;
+    font-size: var(--fs);
+    animation: float-up var(--d) linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    left: var(--x);
+    top: 110%;
+  }
+  @keyframes float-up {
+    0%   { opacity:0; transform: translateY(0) rotate(0deg); }
+    10%  { opacity:1; }
+    90%  { opacity:1; }
+    100% { opacity:0; transform: translateY(-120vh) rotate(360deg); }
+  }
+
+  /* ── Contenido principal ── */
+  .card {
+    position: relative; z-index: 10;
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,255,255,.15);
+    border-radius: 28px;
+    padding: 40px 36px 36px;
+    max-width: 420px;
+    width: 92%;
+    text-align: center;
+    animation: card-in .8s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes card-in {
+    from { opacity:0; transform: translateY(40px) scale(.95); }
+    to   { opacity:1; transform: translateY(0)    scale(1); }
+  }
+
+  /* Cohete animado */
+  .rocket-wrap {
+    display: flex; justify-content: center;
+    margin-bottom: 8px;
+    animation: rocket-float 3s ease-in-out infinite;
+  }
+  @keyframes rocket-float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  /* Saludo */
+  .greeting {
+    font-size: 15px; color: #A8C4F8;
+    font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: 6px;
+    animation: fade-in .6s .3s both;
+  }
+
+  .name {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: clamp(42px, 12vw, 62px);
+    color: #FFD700;
+    line-height: 1.1;
+    text-shadow: 0 0 30px rgba(255,215,0,.4), 0 4px 12px rgba(0,0,0,.4);
+    animation: name-pop .7s .5s cubic-bezier(.22,1,.36,1) both;
+    margin-bottom: 12px;
+  }
+  @keyframes name-pop {
+    from { opacity:0; transform: scale(.6); }
+    to   { opacity:1; transform: scale(1); }
+  }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, #C1272D, #FFD700, #3A6AB8);
+    border-radius: 2px; margin: 0 auto 16px;
+    animation: fade-in .6s .7s both;
+  }
+
+  .message {
+    font-size: 18px; color: #E8F0FF;
+    line-height: 1.65; font-weight: 600;
+    animation: fade-in .6s .8s both;
+    margin-bottom: 18px;
+  }
+  .message .highlight {
+    color: #FFD700; font-weight: 800;
+  }
+
+  .sub-message {
+    font-size: 13px; color: #7AA4E8;
+    line-height: 1.6;
+    animation: fade-in .6s 1s both;
+    margin-bottom: 22px;
+  }
+
+  .from-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 13px; color: #A8C4F8;
+    font-weight: 600;
+    animation: fade-in .6s 1.1s both;
+  }
+
+  .mission-tag {
+    margin-top: 20px;
+    font-size: 10px; color: #3A6AB8;
+    letter-spacing: .1em; text-transform: uppercase;
+    animation: fade-in .6s 1.3s both;
+  }
+
+  @keyframes fade-in {
+    from { opacity:0; transform: translateY(8px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* Versión maestra — colores distintos */
+  body.maestra .name { color: #A8F0C8; text-shadow: 0 0 30px rgba(168,240,200,.4), 0 4px 12px rgba(0,0,0,.4); }
+  body.maestra .divider { background: linear-gradient(90deg, #2ECC71, #A8F0C8, #1A3A8A); }
+  body.maestra .greeting { color: #A8F0C8; }
+  body.maestra .from-badge { border-color: rgba(168,240,200,.3); color: #A8F0C8; }
+
+  /* Versión expositora */
+  body.expositora .name { color: #FFB8E0; text-shadow: 0 0 30px rgba(255,184,224,.4), 0 4px 12px rgba(0,0,0,.4); }
+  body.expositora .divider { background: linear-gradient(90deg, #FF69B4, #FFB8E0, #C9A84C); }
+  body.expositora .greeting { color: #FFB8E0; }
+  body.expositora .from-badge { border-color: rgba(255,184,224,.3); color: #FFB8E0; }
+</style>
+</head>
+<body>
+
+<div class="stars-bg" id="stars"></div>
+
+<!-- Partículas flotantes -->
+<div id="particles"></div>
+
+<div class="card" id="card">
+  <div class="rocket-wrap">
+    <svg width="72" height="88" viewBox="0 0 72 88" fill="none" id="rocket-svg">
+      <g transform="translate(36,44)">
+        <!-- Llamas -->
+        <ellipse cx="-8" cy="32" rx="6" ry="10" fill="#EF9F27" opacity=".9" id="flame1"/>
+        <ellipse cx="8"  cy="32" rx="6" ry="10" fill="#EF9F27" opacity=".8" id="flame2"/>
+        <ellipse cx="0"  cy="36" rx="8" ry="7"  fill="#FFF0A0" opacity=".7"/>
+        <!-- Cuerpo -->
+        <rect x="-13" y="-28" width="26" height="52" rx="13" fill="#D0D8F0"/>
+        <!-- Nariz -->
+        <polygon points="0,-44 -13,-28 13,-28" fill="#C1272D"/>
+        <!-- Ventana -->
+        <circle cx="0" cy="-8" r="9" fill="#EEF4FF" stroke="#A8C4F8" stroke-width="1.5"/>
+        <circle cx="0" cy="-8" r="6" fill="#C8D8F8"/>
+        <circle cx="-2" cy="-10" r="2" fill="#fff" opacity=".6"/>
+        <!-- Banda -->
+        <rect x="-13" y="6" width="26" height="6" fill="#C1272D" opacity=".8"/>
+        <!-- Alas -->
+        <polygon points="-13,2 -28,24 -13,24" fill="#3A6AB8"/>
+        <polygon points="13,2  28,24  13,24" fill="#3A6AB8"/>
+        <!-- Base -->
+        <rect x="-10" y="22" width="20" height="6" rx="3" fill="#1A3A8A"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="greeting" id="greeting">¡Hola, astronauta!</p>
+  <h1 class="name" id="name-display">···</h1>
+  <div class="divider"></div>
+  <p class="message" id="message">
+    ¡Que tengas un <span class="highlight">día increíble</span>!<br>
+    Hoy aprendiste que las apps<br>las construyen personas como tú. 🚀
+  </p>
+  <p class="sub-message" id="sub-message">
+    Sigue siendo curioso, sigue soñando en grande.<br>
+    El universo digital te está esperando.
+  </p>
+  <div class="from-badge">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <polygon points="8,1 9.5,5.5 14.5,5.5 10.5,8.5 12,13 8,10 4,13 5.5,8.5 1.5,5.5 6.5,5.5" fill="#FFD700"/>
+    </svg>
+    <span id="from-text">De parte de Samanta y su papá Jonatan</span>
+  </div>
+  <p class="mission-tag" id="mission-tag">Misión: Explorar · Construir · Soñar · 2026</p>
+</div>
+
+<script>
+  // ── Leer nombre del URL ──
+  const params = new URLSearchParams(window.location.search);
+  const raw    = params.get('n') || 'Explorador';
+  const tipo   = params.get('t') || 'nino'; // nino | expositora | maestra
+
+  // Capitalizar correctamente (respeta espacios y acentos)
+  const nombre = raw.split(' ')
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(' ');
+
+  // Aplicar nombre
+  document.getElementById('name-display').textContent = nombre;
+
+  // Personalizar por tipo
+  if (tipo === 'maestra') {
+    document.body.classList.add('maestra');
+    document.getElementById('greeting').textContent   = '¡Gracias, maestra!';
+    document.getElementById('message').innerHTML      = '¡Gracias por inspirar a estos <span class="highlight">pequeños exploradores</span>!<br>Su labor construye el futuro. 🌟';
+    document.getElementById('sub-message').textContent = 'Con gratitud, admiración y mucho cariño.';
+    document.getElementById('mission-tag').textContent  = 'Maren Kids · Kínder III · 2026';
+  } else if (tipo === 'expositora') {
+    document.body.classList.add('expositora');
+    document.getElementById('greeting').textContent   = '¡Tú lo hiciste! ✨';
+    document.getElementById('message').innerHTML      = 'Hoy fuiste la <span class="highlight">astronauta más valiente</span><br>de todo el kínder. ¡Estoy muy orgulloso de ti! 💫';
+    document.getElementById('sub-message').textContent = 'Sigue soñando en grande. El espacio te está esperando.';
+    document.getElementById('mission-tag').textContent  = 'De tu papá Jonatan · Con todo mi amor · 2026';
+  }
+
+  // ── Estrellas de fondo ──
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    const size = Math.random() * 2.5 + 1;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%; top:${Math.random()*100}%;
+      --d:${(Math.random()*3+1.5).toFixed(1)}s;
+      animation-delay:${(Math.random()*4).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // ── Partículas flotantes ──
+  const EMOJIS = tipo === 'maestra'
+    ? ['⭐','🌟','✨','💚','🎉','🙏','💫']
+    : tipo === 'expositora'
+    ? ['💖','🚀','⭐','✨','💫','🎀','🌙']
+    : ['🚀','⭐','✨','💫','🌙','🪐','⚡'];
+
+  const pWrap = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    const delay = (Math.random() * 8).toFixed(1);
+    const dur   = (Math.random() * 6 + 6).toFixed(1);
+    p.style.cssText = `
+      --x:${Math.random()*100}%;
+      --fs:${(Math.random()*16+12).toFixed(0)}px;
+      --d:${dur}s;
+      animation-delay:${delay}s;
+    `;
+    pWrap.appendChild(p);
+  }
+
+  // ── Llamas del cohete parpadeando ──
+  const f1 = document.getElementById('flame1');
+  const f2 = document.getElementById('flame2');
+  setInterval(() => {
+    const s = .85 + Math.random() * .3;
+    f1.setAttribute('ry', (10 * s).toFixed(1));
+    f2.setAttribute('ry', (10 * (1.1-s*.1)).toFixed(1));
+  }, 120);
+</script>
+</body>
+</html>
